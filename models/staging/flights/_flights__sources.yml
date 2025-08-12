@@ -1,0 +1,33 @@
+sources:
+  - name: demo_src
+    description: Данные из БД об авиаперелетах
+    tables:
+      - name: aircrafts
+        description: Модели самолетов
+        columns: 
+          - name: aircraft_code
+            description: Код модели самолета
+          - name: model
+            description: Модель самолета
+          - name: range
+            description: Дальность полета 
+      - name: airports
+      - name: seats
+      - name: aircrafts_data
+      - name: airports_data
+      - name: boarding_passes
+      - name: bookings
+        columns:
+          - name: book_ref
+          - name: book_date
+          - name: total_amount
+        freshness: 
+          warn_after: {count: 6000000, period: hour}
+          error_after: {count: 10000, period: day}
+          filter: current_timestamp::date - book_date::date < 30000
+        loaded_at_field: book_date::timestamp
+      - name: flights
+      - name: flights_v
+      - name: routes
+      - name: ticket_flights
+      - name: tickets
